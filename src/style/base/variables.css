@@ -1,0 +1,8 @@
+/* Brand & semantic color tokens */
+.flowops-container {
+  --flowops-brand: #D97757;
+  --flowops-brand-rgb: 217, 119, 87;
+  --flowops-error: #dc3545;
+  --flowops-error-rgb: 220, 53, 69;
+  --flowops-compact: #5bc0de;
+}

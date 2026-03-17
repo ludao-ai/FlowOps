@@ -1,0 +1,108 @@
+/* Header - logo, title/tabs slot, and actions */
+.flowops-header {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 12px 12px;
+}
+
+/* Title slot: contains logo + title (or tabs in header mode) */
+.flowops-title-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;  /* Allow flex item to shrink below content size */
+}
+
+/* Legacy class for backwards compatibility */
+.flowops-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.flowops-title-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.flowops-logo {
+  display: flex;
+  align-items: center;
+}
+
+.flowops-logo-image {
+  display: block;
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Header actions (end side - always stays at end via margin-inline-start: auto) */
+.flowops-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.flowops-header-actions-slot {
+  /* No margin-inline-start: auto here; it's set by the base .flowops-header-actions */
+}
+
+.flowops-header .flowops-tab-bar-container {
+  display: flex;
+  gap: 4px;
+}
+
+.flowops-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-faint);
+  transition: color 0.15s ease;
+}
+
+.flowops-header-btn:hover {
+  color: var(--text-normal);
+}
+
+.flowops-header-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.flowops-new-tab-btn svg {
+  width: 16.8px;
+  height: 16.8px;
+}
+
+.flowops-scheduler-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 10px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.flowops-scheduler-tab-btn:hover {
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+}
+
+.flowops-scheduler-tab-btn.active {
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}

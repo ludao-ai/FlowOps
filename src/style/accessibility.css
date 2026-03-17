@@ -1,0 +1,40 @@
+/* Accessibility - Focus Visible Styles */
+
+/* outline + offset + border-radius */
+.flowops-tool-header:focus-visible,
+.flowops-thinking-header:focus-visible,
+.flowops-subagent-header:focus-visible,
+.flowops-header-btn:focus-visible,
+.flowops-model-btn:focus-visible,
+.flowops-thinking-current:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* outline + offset only */
+.flowops-action-btn:focus-visible,
+.flowops-toggle-switch:focus-visible,
+.flowops-file-chip:focus-visible,
+.flowops-image-chip:focus-visible,
+.flowops-file-chip-remove:focus-visible,
+.flowops-image-remove:focus-visible,
+.flowops-image-modal-close:focus-visible,
+.flowops-approved-remove-btn:focus-visible,
+.flowops-save-env-btn:focus-visible,
+.flowops-restore-snippet-btn:focus-visible,
+.flowops-edit-snippet-btn:focus-visible,
+.flowops-delete-snippet-btn:focus-visible,
+.flowops-cancel-btn:focus-visible,
+.flowops-save-btn:focus-visible,
+.flowops-code-lang-label:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+/* outline + negative offset + border-radius */
+.flowops-history-item-content:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}

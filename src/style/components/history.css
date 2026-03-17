@@ -1,0 +1,383 @@
+.flowops-history-container {
+  position: relative;
+}
+
+/* History dropup menu (opens upward since it's at bottom of view) */
+.flowops-history-menu {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  inset-inline-end: 0;
+  margin-bottom: 4px;
+  background: var(--background-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  max-height: 400px;
+  overflow: hidden;
+  width: 280px;
+}
+
+.flowops-history-menu.visible {
+  display: block;
+}
+
+/* Header mode: dropdown instead of dropup */
+.flowops-container--header-mode .flowops-history-menu {
+  bottom: auto;
+  top: 100%;
+  margin-bottom: 0;
+  margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.flowops-history-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.flowops-history-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.flowops-history-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.flowops-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  transition: background 0.15s ease;
+}
+
+.flowops-history-item-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.flowops-history-item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.flowops-history-item:last-child {
+  border-bottom: none;
+}
+
+.flowops-history-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.flowops-history-item.active {
+  background: var(--background-secondary);
+  border-inline-start: 2px solid var(--interactive-accent);
+  padding-inline-start: 10px;
+}
+
+.flowops-history-item.active .flowops-history-item-icon {
+  color: var(--interactive-accent);
+}
+
+.flowops-history-item.active .flowops-history-item-content {
+  cursor: default;
+}
+
+.flowops-history-item.active .flowops-history-item-date {
+  color: var(--text-faint);
+}
+
+.flowops-history-item-content {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.flowops-history-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flowops-history-item-date {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.flowops-history-item-actions {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.flowops-history-item:hover .flowops-history-item-actions {
+  opacity: 1;
+}
+
+.flowops-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.flowops-action-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.flowops-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.flowops-delete-btn:hover {
+  color: var(--color-red);
+}
+
+.flowops-rename-input {
+  width: 100%;
+  padding: 2px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--interactive-accent);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.flowops-rename-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* Loading indicator for title generation */
+.flowops-action-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 1s linear infinite;
+  opacity: 0.6;
+  cursor: default;
+}
+
+.flowops-scheduler-container {
+  position: relative;
+}
+
+.flowops-scheduler-panel {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  inset-inline-end: 0;
+  margin-bottom: 4px;
+  width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  padding: 8px;
+}
+
+.flowops-scheduler-panel.visible {
+  display: block;
+}
+
+.flowops-container--header-mode .flowops-scheduler-panel {
+  bottom: auto;
+  top: 100%;
+  margin-bottom: 0;
+  margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.flowops-scheduler-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 8px 2px;
+}
+
+.flowops-scheduler-panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.flowops-scheduler-panel-add {
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+.flowops-scheduler-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flowops-scheduler-panel-item {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.flowops-scheduler-panel-item-title {
+  font-size: 13px;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.flowops-scheduler-panel-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.flowops-scheduler-panel-item-actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.flowops-scheduler-action {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-faint);
+}
+
+.flowops-scheduler-action:hover {
+  color: var(--text-normal);
+}
+
+.flowops-scheduler-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+.flowops-scheduler-panel-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 8px 2px 2px 2px;
+}
+
+.flowops-scheduler-form {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flowops-scheduler-form-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.flowops-scheduler-input,
+.flowops-scheduler-textarea,
+.flowops-scheduler-select {
+  width: 100%;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.flowops-scheduler-select {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  background-image: none !important;
+  background-repeat: no-repeat;
+}
+
+.flowops-scheduler-textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+
+.flowops-scheduler-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-normal);
+}
+
+.flowops-scheduler-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.flowops-scheduler-log-section {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.flowops-scheduler-log-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.flowops-scheduler-log-list {
+  max-height: 120px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  padding: 4px 6px;
+}
+
+.flowops-scheduler-log-line {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

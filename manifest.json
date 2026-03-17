@@ -1,0 +1,10 @@
+{
+  "id": "flowops",
+  "name": "FlowOps",
+  "version": "1.3.68",
+  "minAppVersion": "1.4.5",
+  "description": "FlowOps is an AI-powered Obsidian plugin that can chat with your notes, execute actions, and run scheduled workflows automatically.",
+  "author": "Yishen Tu",
+  "authorUrl": "https://github.com/YishenTu",
+  "isDesktopOnly": true
+}

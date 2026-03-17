@@ -1,0 +1,21 @@
+/* Fork Target Modal */
+.flowops-fork-target-modal {
+  max-width: 340px;
+}
+
+.flowops-fork-target-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.flowops-fork-target-option {
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+.flowops-fork-target-option:hover {
+  background: var(--background-modifier-hover);
+}
